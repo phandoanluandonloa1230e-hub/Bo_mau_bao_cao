@@ -1,0 +1,237 @@
+\listfiles
+\documentclass[12pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1, T5]{fontenc}
+
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{expl3}
+\usepackage{multido}
+\usepackage{etoolbox}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{IEEEtrantools}
+\usepackage{graphicx}
+\usepackage{times, latexsym, amsfonts, amssymb, amsmath, bbm, rotating}
+\usepackage{enumitem, multirow, hhline, stmaryrd, bussproofs, mathtools, siunitx, arydshln}
+\usepackage{xcolor}
+\usepackage{booktabs}
+
+\usepackage[titles]{tocloft}
+\usepackage{textcase}
+\usepackage{pgfplots}
+\usepackage{titlesec}
+\usepackage{pifont}
+\usepackage{adforn}
+\usepackage{tikz}
+\usepackage{subfig}
+\usetikzlibrary{calc, positioning, patterns, arrows.meta}
+\usepackage{float}
+\usepackage{afterpage}
+\usepackage[mathscr]{euscript}
+\usepackage[bottom,perpage]{footmisc}
+\usepackage{longtable}
+\usepackage{makecell}
+\usepackage{multicol}
+\pgfplotsset{compat=1.17}
+\usepackage{pdfpages}
+\usepackage{adjustbox}
+\usepackage{acronym}
+\usepackage{placeins}
+\usepackage{stackengine}
+\usepackage{threeparttable}
+
+\captionsetup[table]{font={stretch=1.2}, justification=centering}
+\captionsetup[figure]{font={stretch=1.2}, justification=centering}
+
+\providecommand\phantomsection{}
+
+% Định dạng Mục lục: chữ thường không in đậm, đường chấm dẫn đầy đủ
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+
+\renewcommand\cftchappresnum{CHƯƠNG~}
+\renewcommand\cftchapaftersnum{.}
+\newlength\mylen
+\AtBeginDocument{\settowidth\mylen{\cftchappresnum 1\cftchapaftersnum\ }\setlength\cftchapnumwidth{\mylen}\cftsetindents{chap}{0em}{\mylen}}
+
+\renewcommand\cftsecaftersnum{.}
+\cftsetindents{section}{1.3em}{2.4em}
+\renewcommand\cftsubsecaftersnum{.}
+\cftsetindents{subsection}{2.6em}{3.2em}
+
+\setlength{\cftbeforechapskip}{4pt}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{3pt}
+
+% Định dạng Danh mục hình vẽ và Danh mục bảng
+\renewcommand{\cftfigpresnum}{Hình~}
+\renewcommand{\cftfigaftersnum}{.}
+\newlength{\myfiglen}
+\AtBeginDocument{\settowidth{\myfiglen}{\cftfigpresnum 5.12\cftfigaftersnum\ }\setlength{\cftfignumwidth}{\myfiglen}\cftsetindents{fig}{0em}{\myfiglen}}
+
+\renewcommand{\cfttabpresnum}{Bảng~}
+\renewcommand{\cfttabaftersnum}{.}
+\newlength{\mytablen}
+\AtBeginDocument{\settowidth{\mytablen}{\cfttabpresnum 5.7\cfttabaftersnum\ }\setlength{\cfttabnumwidth}{\mytablen}\cftsetindents{tab}{0em}{\mytablen}}
+
+\usepackage[fontsize=13pt]{scrextend}
+\usepackage{setspace}
+
+\renewcommand{\baselinestretch}{1.5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\tolerance=1500
+\emergencystretch=3em
+\widowpenalty=10000
+\clubpenalty=10000
+
+% Danh sách gạch đầu dòng chuẩn (en-dash thụt đầu dòng 1.1cm, các dòng sau về lề trái)
+\setlist[itemize,1]{label={--}, leftmargin=0pt, itemindent=1.1cm, labelsep=0.45em, itemsep=2pt, topsep=2pt, parsep=2pt}
+
+% Tiêu đề Chương và các cấp mục
+\renewcommand\chaptername{CHƯƠNG}
+\titleformat{\chapter}[block]{\fontsize{14pt}{18pt}\selectfont\bfseries\centering}{{\chaptertitlename} \thechapter.\ }{0pt}{\MakeUppercase}
+\titleformat{name=\chapter,numberless}[block]{\fontsize{14pt}{18pt}\selectfont\bfseries\centering}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-28pt}{8pt}
+
+\titleformat{\section}[block]{\fontsize{13pt}{17pt}\selectfont\bfseries\raggedright}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\titleformat{\subsection}[block]{\fontsize{13pt}{17pt}\selectfont\bfseries\raggedright}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+
+\titleformat{\subsubsection}[block]{\fontsize{13pt}{17pt}\selectfont\bfseries\raggedright}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{4pt}{2pt}
+
+\AtBeginDocument{%
+    \setlength{\abovedisplayskip}{6pt}%
+    \setlength{\belowdisplayskip}{6pt}%
+    \setlength{\abovedisplayshortskip}{4pt}%
+    \setlength{\belowdisplayshortskip}{4pt}%
+}
+
+\titleformat*{\paragraph}{\normalsize\bfseries}
+\titleformat*{\subparagraph}{\normalsize\bfseries}
+
+\usepackage[maxcitenames=2, mincitenames=1, backend=biber, style=ieee, sorting=none, bibencoding=utf8, natbib=true, maxbibnames=99]{biblatex}
+
+\DefineBibliographyStrings{english}{andothers={và các cộng sự}}
+\DefineBibliographyStrings{english}{and={và}}
+\DefineBibliographyStrings{english}{pages={trang}}
+\DefineBibliographyStrings{english}{in={trong}}
+
+\addbibresource{references.bib}
+
+\usepackage[
+	colorlinks=true,
+	bookmarksnumbered=false,
+	pdfstartview=FitV,
+	linkcolor=black,
+	citecolor=blue,
+	urlcolor=blue,
+	breaklinks=true
+]{hyperref}
+
+\hypersetup{
+	pdfencoding=auto,
+	pdfauthor={Họ và tên Sinh viên},
+	pdfsubject={Tên đề tài khóa luận tốt nghiệp},
+	pdftitle={Tên đề tài khóa luận tốt nghiệp},
+	pdfkeywords={UIT, Thesis, LaTeX}
+}
+
+% Lề trang chuẩn A4: Top 3.0cm, Bottom 3.5cm, Left 3.5cm, Right 2.0cm
+\geometry{
+	a4paper,
+	left=3.5cm,
+	right=2.0cm,
+	top=3.0cm,
+	bottom=3.5cm,
+	headheight=15pt,
+	headsep=0.5cm,
+	footskip=1.25cm
+}
+
+\captionsetup[figure]{name={Hình},labelsep=colon}
+\captionsetup[table]{name={Bảng},labelsep=colon}
+
+\renewcommand\appendixname{PHỤ LỤC}
+\renewcommand\contentsname{MỤC LỤC}
+\renewcommand\listfigurename{DANH MỤC HÌNH VẼ}
+\renewcommand\listtablename{DANH MỤC BẢNG}
+\renewcommand\bibname{TÀI LIỆU THAM KHẢO}
+
+\overfullrule=2pt
+
+% Footer căn giữa 13pt, không header/footer rule
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\fontsize{13pt}{16pt}\selectfont\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{plain}
+
+\usepackage{uit-thesis}
+
+\makeatletter
+\renewcommand{\@tocrmarg}{2.55em plus1fil}
+
+% Đổi màu các từ link đến từ danh mục từ viết tắt thành đen
+\AtBeginDocument{%
+    \renewcommand*{\AC@hyperlink}[2]{%
+    \begingroup
+      \hypersetup{hidelinks}%
+      \hyperlink{#1}{#2}%
+    \endgroup
+    }%
+}
+
+% Đảm bảo PDF Bookmark của Chương giữ tiền tố "CHƯƠNG <N>." và Mục giữ "<N>.<M>."
+\let\orig@Hy@writebookmark\Hy@writebookmark
+\renewcommand{\Hy@writebookmark}[5]{%
+  \ifnum#4=0\relax
+    \IfBeginWith{#3}{chapter.}{%
+      \orig@Hy@writebookmark{#1}{CHƯƠNG #1. #2}{#3}{#4}{#5}%
+    }{%
+      \orig@Hy@writebookmark{#1}{#2}{#3}{#4}{#5}%
+    }%
+  \else
+    \ifnum#4=1\relax
+      \orig@Hy@writebookmark{#1}{#1. #2}{#3}{#4}{#5}%
+    \else
+      \orig@Hy@writebookmark{#1}{#2}{#3}{#4}{#5}%
+    \fi
+  \fi
+}
+\makeatother
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\begin{document}
+
+\input{misc/cover.tex}
+
+\input{chapters/chapter1.tex}
+\input{chapters/chapter2.tex}
+\input{chapters/chapter3.tex}
+\input{chapters/chapter4.tex}
+\input{chapters/chapter5.tex}
+\input{chapters/conclusion.tex}
+
+\begingroup
+\setlength{\emergencystretch}{8em}
+\printbibliography[title=TÀI LIỆU THAM KHẢO]
+\endgroup
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+
+\end{document}

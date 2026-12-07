@@ -1,0 +1,23 @@
+\chapter{THỰC NGHIỆM}
+
+\section{Thiết lập môi trường và tìm kiếm siêu tham số}
+
+Mô tả cấu hình phần cứng, phần mềm, quy trình chia tập dữ liệu và kết quả tìm kiếm siêu tham số (Grid Search hoặc tương đương) trên tập Validation.
+
+\section{Kết quả đánh giá và đối sánh mô hình}
+
+Mọi bảng biểu cần được trích dẫn và diễn giải ngắn gọn phía trên trước khi hiển thị. Bảng~\ref{tab:sample-results} trình bày mẫu bảng so sánh hiệu năng các cấu hình mô hình sử dụng chuẩn \texttt{booktabs}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Bảng mẫu so sánh kết quả thực nghiệm giữa các cấu hình mô hình.}
+    \label{tab:sample-results}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Mô hình} & \textbf{Precision (\%)} & \textbf{Recall (\%)} & \textbf{F1-Score (\%)} \\
+        \midrule
+        Mô hình cơ sở (Baseline) & 75,20 & 72,40 & 73,77 \\
+        Mô hình đề xuất & 84,60 & 82,10 & 83,33 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

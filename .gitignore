@@ -1,0 +1,24 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Compiled thesis PDF (keep the standard rules PDF)
+*.pdf
+!Quy_tac_trinh_bay_chuan.pdf
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db

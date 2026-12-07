@@ -1,0 +1,25 @@
+\chapter{GIỚI THIỆU VỀ BỘ DỮ LIỆU}
+
+\section{Mô tả bộ dữ liệu gốc}
+
+Trình bày nguồn gốc, kích thước, các trường thông tin chính và phân bố nhãn của bộ dữ liệu sử dụng trong khóa luận.
+
+\section{Trực quan hóa bước tiền xử lý dữ liệu}
+
+Theo quy chuẩn trình bày, cần lấy một ví dụ thực tế từ dữ liệu gốc và minh họa trực quan kết quả chuyển đổi sang biểu diễn đầu vào của mô hình trước khi phân tích ý nghĩa. Hình~\ref{fig:preprocessing-example} minh họa quy trình chuyển đổi từ bản ghi thô sang biểu diễn đặc trưng đầu vào.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.9cm,
+        box/.style={draw, rounded corners=3pt, minimum width=3.1cm, minimum height=1.1cm, align=center, font=\small}
+    ]
+        \node[box] (raw) {Dữ liệu gốc\\(Bảng CSV / Văn bản)};
+        \node[box, right=of raw] (prep) {Tiền xử lý\\(Chuẩn hóa / Trích đặc trưng)};
+        \node[box, right=of prep] (rep) {Biểu diễn đầu vào\\(Đồ thị / Tensor)};
+        \draw[-{Stealth[length=2.5mm]}] (raw) -- (prep);
+        \draw[-{Stealth[length=2.5mm]}] (prep) -- (rep);
+    \end{tikzpicture}
+    \caption{Minh họa quy trình chuyển đổi dữ liệu thô sang biểu diễn đầu vào của mô hình.}
+    \label{fig:preprocessing-example}
+\end{figure}

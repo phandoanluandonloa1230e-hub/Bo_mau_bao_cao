@@ -1,0 +1,206 @@
+\RequirePackage{setspace}
+\RequirePackage{eso-pic}
+
+\brokenpenalty=10000
+
+\def\dept#1{\gdef\@dept{#1}}
+\def\university#1{\gdef\@university{#1}}
+\def\collegeordept#1{\gdef\@collegeordept{#1}}
+\def\faculty#1{\gdef\@faculty{#1}}
+\def\thesistitle#1{\gdef\@thesistitle{#1}}
+\def\degree#1{\gdef\@degree{#1}}
+\def\author#1{\gdef\@author{#1}}
+\def\studentid#1{\gdef\@studentid{#1}}
+\def\authorsecond#1{\gdef\@authorsecond{#1}}
+\def\studentidsecond#1{\gdef\@studentidsecond{#1}}
+\def\englishtitle#1{\gdef\@englishtitle{#1}}
+\def\degreedate#1{\gdef\@degreedate{#1}}
+\def\supervisor#1{\gdef\@supervisor{#1}}
+\def\crest#1{\gdef\@crest{#1}}
+
+\newif\iffigurespage
+\newif\iftablespage
+\figurespagetrue
+\tablespagetrue
+
+\definecolor{uitnavy}{HTML}{002060}
+
+\def\drawcoverborder{%
+    \AddToShipoutPictureBG*{%
+        \begin{tikzpicture}[overlay]
+          \draw[color=uitnavy, line width=0.8pt]
+            (2.65cm, 2.65cm) rectangle (19.85cm, 27.55cm);
+          \draw[color=uitnavy, line width=2.2pt]
+            (2.77cm, 2.77cm) rectangle (19.73cm, 27.43cm);
+        \end{tikzpicture}%
+    }%
+}
+
+\def\firsttitlep{
+    \thispagestyle{empty}
+    \vspace*{0.5ex}
+    \begin{center}
+        {\fontsize{14pt}{18pt}\selectfont\textbf{\@university}\par}
+        \vspace*{0.5ex}
+        {\fontsize{16pt}{20pt}\selectfont\textbf{\@collegeordept}\par}
+        \vspace*{0.5ex}
+        {\fontsize{16pt}{20pt}\selectfont\textbf{\@faculty}\par}
+        \vspace*{10ex}
+        {\fontsize{14pt}{18pt}\selectfont\textbf{\@author}\par}
+        \ifx\@authorsecond\@empty\else
+            \vspace*{0.3ex}
+            {\fontsize{14pt}{18pt}\selectfont\textbf{\@authorsecond}\par}
+        \fi
+        \vspace*{7ex}
+        {\fontsize{16pt}{20pt}\selectfont\textbf{\@thesistitle}\par}
+        \vspace*{1.5ex}
+        {\fontsize{18pt}{24pt}\selectfont\textbf{\@title}\par}
+        \ifx\@englishtitle\@empty\else
+            \vspace*{1.5ex}
+            {\fontsize{14pt}{18pt}\selectfont\textbf{\@englishtitle}\par}
+        \fi
+        \vspace*{5ex}
+        {\fontsize{14pt}{18pt}\selectfont\textbf{\@degree}\par}
+        \vfill
+        {\fontsize{14pt}{18pt}\selectfont\textbf{\@degreedate}\par}
+    \end{center}\newpage
+}
+
+\def\secondtitlep{
+    \thispagestyle{empty}
+    \vspace*{0.5ex}
+    \begin{center}
+        {\fontsize{14pt}{18pt}\selectfont\textbf{\@university}\par}
+        \vspace*{0.5ex}
+        {\fontsize{16pt}{20pt}\selectfont\textbf{\@collegeordept}\par}
+        \vspace*{0.5ex}
+        {\fontsize{16pt}{20pt}\selectfont\textbf{\@faculty}\par}
+        \vspace*{8ex}
+        {\fontsize{14pt}{18pt}\selectfont\textbf{\@author}\par}
+        \ifx\@authorsecond\@empty\else
+            \vspace*{0.3ex}
+            {\fontsize{14pt}{18pt}\selectfont\textbf{\@authorsecond}\par}
+        \fi
+        \vspace*{5.5ex}
+        {\fontsize{16pt}{20pt}\selectfont\textbf{\@thesistitle}\par}
+        \vspace*{1.5ex}
+        {\fontsize{18pt}{24pt}\selectfont\textbf{\@title}\par}
+        \ifx\@englishtitle\@empty\else
+            \vspace*{1.5ex}
+            {\fontsize{14pt}{18pt}\selectfont\textbf{\@englishtitle}\par}
+        \fi
+        \vspace*{4.5ex}
+        {\fontsize{14pt}{18pt}\selectfont\textbf{\@degree}\par}
+        \vspace*{4ex}
+        {\fontsize{14pt}{18pt}\selectfont\textbf{\@supervisor}\par}
+        \vfill
+        {\fontsize{14pt}{18pt}\selectfont\textbf{\@degreedate}\par}
+    \end{center}\newpage
+}
+
+\def\thirdtitlep{
+    \input{misc/commitee.tex}
+}
+
+\def\firstbeforepreface{
+    \pagestyle{empty}
+    \thispagestyle{empty}
+    \drawcoverborder
+    \firsttitlep
+    \cleardoublepage
+}
+
+\def\secondbeforepreface{
+    \pagestyle{empty}
+    \thispagestyle{empty}
+    \drawcoverborder
+    \secondtitlep
+    \cleardoublepage
+}
+
+\def\thirdbeforepreface{
+    \pagestyle{empty}
+    \thispagestyle{empty}
+    \thirdtitlep
+    \cleardoublepage
+}
+
+\def\prefacesection#1{
+    \chapter*{#1}
+    \addcontentsline{toc}{chapter}{#1}
+}
+
+\def\addtocnodots#1{%
+    \addtocontents{toc}{\protect\begingroup\protect\renewcommand{\protect\cftchapleader}{\protect\hfill}\protect\contentsline{chapter}{#1}{}{}\protect\endgroup}%
+}
+
+\def\afterpreface{
+    \pagenumbering{roman}
+    \pagestyle{empty}
+    \let\saved@ps@plain\ps@plain
+    \let\ps@plain\ps@empty
+
+    \newpage
+    \phantomsection
+    \pdfbookmark[0]{LỜI CẢM ƠN}{ack}
+    \addtocnodots{LỜI CẢM ƠN}
+    \input{misc/acknowledgements}
+
+    \newpage
+    \phantomsection
+    \pdfbookmark[0]{MỤC LỤC}{toc}
+    \addtocnodots{MỤC LỤC}
+    {\sloppy\tableofcontents}
+
+    \newpage
+    \phantomsection
+    \pdfbookmark[0]{DANH MỤC HÌNH VẼ}{lof}
+    \addtocnodots{DANH MỤC HÌNH VẼ}
+    \iffigurespage
+        \listoffigures
+    \fi
+
+    \newpage
+    \phantomsection
+    \pdfbookmark[0]{DANH MỤC BẢNG}{lot}
+    \addtocnodots{DANH MỤC BẢNG}
+    \iftablespage
+        \listoftables
+    \fi
+
+    \newpage
+    \phantomsection
+    \pdfbookmark[0]{DANH MỤC TỪ VIẾT TẮT}{abbr}
+    \addtocnodots{DANH MỤC TỪ VIẾT TẮT}
+    \input{misc/abbreviation}
+
+    \cleardoublepage
+    \let\ps@plain\saved@ps@plain
+    \pagenumbering{arabic}
+    \setcounter{page}{1}
+    \pagestyle{plain}
+
+    \phantomsection
+    \addcontentsline{toc}{chapter}{TÓM TẮT KHÓA LUẬN}
+    \input{misc/abstraction}
+
+    \cleardoublepage
+    \pagestyle{plain}
+}
+
+\let\@ldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\newpage
+                \@ldthebibliography{#1}
+\addcontentsline{toc}{chapter}{\bibname}}
+
+\def\@endpart{\vfil\newpage
+              \if@twoside
+               \if@openright
+                \null
+                \thispagestyle{plain}%
+                \newpage
+               \fi
+              \fi
+              \if@tempswa
+                \twocolumn
+              \fi}
